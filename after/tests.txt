@@ -1,0 +1,30 @@
+go version go1.27.4 darwin/arm64
++ gomod=./pkg/plugins/mongodb-atlas/go.mod
++ '[' -z ./pkg/plugins/mongodb-atlas/go.mod ']'
+++ dirname ./pkg/plugins/mongodb-atlas/go.mod
++ cd ./pkg/plugins/mongodb-atlas
++ go test ./... -coverprofile=coverage.out
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/mongodb-atlas/cmd/main	0.312s	coverage: 81.7% of statements
+	github.com/opencost/opencost-plugins/pkg/plugins/mongodb-atlas/cmd/validator/main		coverage: 0.0% of statements
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/mongodb-atlas/config	0.444s	coverage: 100.0% of statements
+?   	github.com/opencost/opencost-plugins/pkg/plugins/mongodb-atlas/plugin	[no test files]
++ go vet ./...
++ gomod=./pkg/plugins/datadog/go.mod
++ '[' -z ./pkg/plugins/datadog/go.mod ']'
+++ dirname ./pkg/plugins/datadog/go.mod
++ cd ./pkg/plugins/datadog
++ go test ./... -coverprofile=coverage.out
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/datadog/cmd/main	0.311s	coverage: 0.0% of statements
+	github.com/opencost/opencost-plugins/pkg/plugins/datadog/cmd/validator/main		coverage: 0.0% of statements
+?   	github.com/opencost/opencost-plugins/pkg/plugins/datadog/datadogplugin	[no test files]
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/datadog/tests	0.526s	coverage: [no statements]
++ go vet ./...
++ gomod=./pkg/plugins/openai/go.mod
++ '[' -z ./pkg/plugins/openai/go.mod ']'
+++ dirname ./pkg/plugins/openai/go.mod
++ cd ./pkg/plugins/openai
++ go test ./... -coverprofile=coverage.out
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openai/cmd/main	0.310s	coverage: 28.6% of statements
+	github.com/opencost/opencost-plugins/pkg/plugins/openai/cmd/validator/main		coverage: 0.0% of statements
+	github.com/opencost/opencost-plugins/pkg/plugins/openai/openaiplugin		coverage: 0.0% of statements
++ go vet ./...

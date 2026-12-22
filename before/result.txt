@@ -1,0 +1,30 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+
+== coverage files that the tests wrote
+pkg/plugins/datadog/coverage.out
+pkg/plugins/mongodb-atlas/coverage.out
+pkg/plugins/openai/coverage.out
+
+== path: patterns in the workflow
+*.out
+pr_num.txt
+base.txt
+head.txt
+
+
+== files that go into the oc-code-coverage artifact
+::debug::followSymbolicLinks 'true'
+::debug::implicitDescendants 'true'
+::debug::omitBrokenSymbolicLinks 'true'
+::debug::excludeHiddenFiles 'true'
+::debug::followSymbolicLinks 'true'
+::debug::implicitDescendants 'true'
+::debug::matchDirectories 'true'
+::debug::omitBrokenSymbolicLinks 'true'
+::debug::excludeHiddenFiles 'true'
+::debug::Search path '/repo'
+base.txt
+head.txt
+pr_num.txt
+
+coverage files: 0
