@@ -1,0 +1,64 @@
+=== RUN   TestRunPlugins
+=== RUN   TestRunPlugins/config_present_passes
+=== RUN   TestRunPlugins/no_validator_still_passes
+=== RUN   TestRunPlugins/missing_config_is_skipped_and_the_next_plugin_runs
+=== RUN   TestRunPlugins/every_config_missing_is_an_error
+=== RUN   TestRunPlugins/failed_daily_request_does_not_stop_later_plugins
+=== RUN   TestRunPlugins/failed_hourly_request_does_not_stop_later_plugins
+=== RUN   TestRunPlugins/validator_failure_does_not_stop_later_plugins
+=== RUN   TestRunPlugins/unmarshallable_response_fails_the_plugin
+=== RUN   TestRunPlugins/unusable_plugin_name_fails_without_stopping_later_plugins
+=== RUN   TestRunPlugins/failures_are_reported_alongside_skips
+=== RUN   TestRunPlugins/blank_names_are_ignored_and_names_are_trimmed
+=== RUN   TestRunPlugins/only_blank_names_requests_nothing
+=== RUN   TestRunPlugins/hyphenated_plugin_reads_an_underscored_env_var
+--- PASS: TestRunPlugins (0.00s)
+    --- PASS: TestRunPlugins/config_present_passes (0.00s)
+    --- PASS: TestRunPlugins/no_validator_still_passes (0.00s)
+    --- PASS: TestRunPlugins/missing_config_is_skipped_and_the_next_plugin_runs (0.00s)
+    --- PASS: TestRunPlugins/every_config_missing_is_an_error (0.00s)
+    --- PASS: TestRunPlugins/failed_daily_request_does_not_stop_later_plugins (0.00s)
+    --- PASS: TestRunPlugins/failed_hourly_request_does_not_stop_later_plugins (0.00s)
+    --- PASS: TestRunPlugins/validator_failure_does_not_stop_later_plugins (0.00s)
+    --- PASS: TestRunPlugins/unmarshallable_response_fails_the_plugin (0.00s)
+    --- PASS: TestRunPlugins/unusable_plugin_name_fails_without_stopping_later_plugins (0.00s)
+    --- PASS: TestRunPlugins/failures_are_reported_alongside_skips (0.00s)
+    --- PASS: TestRunPlugins/blank_names_are_ignored_and_names_are_trimmed (0.00s)
+    --- PASS: TestRunPlugins/only_blank_names_requests_nothing (0.00s)
+    --- PASS: TestRunPlugins/hyphenated_plugin_reads_an_underscored_env_var (0.00s)
+=== RUN   TestRunOutput
+--- PASS: TestRunOutput (0.00s)
+=== RUN   TestRunPluginsRequestWindows
+{"level":"info","time":"2026-12-22T17:14:30Z","message":"Testing plugin: openai"}
+{"level":"info","time":"2026-12-22T17:14:30Z","message":"no validator found for plugin openai. Consider implementing a validator to improve the quality of the integration tests"}
+{"level":"info","time":"2026-12-22T17:14:30Z","message":"summary: passed=[openai] skipped=[] failed=[]"}
+--- PASS: TestRunPluginsRequestWindows (0.00s)
+=== RUN   TestExecute
+=== RUN   TestExecute/passing_plugin
+=== RUN   TestExecute/no_plugins_requested
+=== RUN   TestExecute/failing_plugin
+=== RUN   TestExecute/no_config_at_all
+=== RUN   TestExecute/unknown_flag
+--- PASS: TestExecute (0.00s)
+    --- PASS: TestExecute/passing_plugin (0.00s)
+    --- PASS: TestExecute/no_plugins_requested (0.00s)
+    --- PASS: TestExecute/failing_plugin (0.00s)
+    --- PASS: TestExecute/no_config_at_all (0.00s)
+    --- PASS: TestExecute/unknown_flag (0.00s)
+=== RUN   TestInvokePluginReturnsError
+2026-12-22T17:14:30.733Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/tmp/TestInvokePluginReturnsError111175671/001/missing.go", "/tmp/TestInvokePluginReturnsError111175671/001/openai_config.json"]
+2026-12-22T17:14:30.733Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=1102
+2026-12-22T17:14:30.733Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:30.735Z [DEBUG] plugin.go: stat /tmp/TestInvokePluginReturnsError111175671/001/missing.go: no such file or directory
+2026-12-22T17:14:30.735Z [ERROR] plugin: plugin process exited: plugin=/usr/local/go/bin/go id=1102 error="exit status 1"
+2026-12-22T17:14:30.735Z [WARN]  plugin: plugin failed to exit gracefully
+--- PASS: TestInvokePluginReturnsError (0.00s)
+=== RUN   TestInvokeValidator
+=== RUN   TestInvokeValidator/passing_validator
+=== RUN   TestInvokeValidator/failing_validator
+--- PASS: TestInvokeValidator (0.15s)
+    --- PASS: TestInvokeValidator/passing_validator (0.13s)
+    --- PASS: TestInvokeValidator/failing_validator (0.03s)
+PASS
+ok  	github.com/opencost/opencost-plugins/pkg/test/pkg/executor/main	0.171s
+?   	github.com/opencost/opencost-plugins/pkg/test/pkg/harness	[no test files]

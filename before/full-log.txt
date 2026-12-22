@@ -1,0 +1,203 @@
+=== all work: harness --plugins=first,last
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"running opencost plugin integration test harness"}
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"this program will invoke each plugin in turn, and then will call a validator to confirm the results."}
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"it is up to plugin implementors to ensure that their plugins edge cases are covered by unit tests."}
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"this harness requires the JSON config for each plugin to be present in secret env vars"}
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"current working directory: /work"}
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"Testing plugin: first"}
+2026-12-22T17:14:24.724Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json3409783634"]
+2026-12-22T17:14:24.724Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=127
+2026-12-22T17:14:24.724Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:24.785Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:24.785Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin567881252 network=unix timestamp=2026-12-22T17:14:24.785Z
+2026-12-22T17:14:24.788Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:24.790Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=127
+2026-12-22T17:14:24.791Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:24.791Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json3409783634"]
+2026-12-22T17:14:24.791Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=155
+2026-12-22T17:14:24.791Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:24.845Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:24.845Z [DEBUG] plugin.go: plugin address: network=unix address=TMPDIR/plugin344701501 timestamp=2026-12-22T17:14:24.844Z
+2026-12-22T17:14:24.845Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:24.846Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=155
+2026-12-22T17:14:24.848Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for first
+
+{"level":"info","time":"2026-12-22T17:14:24Z","message":"Testing plugin: last"}
+2026-12-22T17:14:24.873Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/last/cmd/main/main.go", "TMPDIR/last_config.json3984804617"]
+2026-12-22T17:14:24.873Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=212
+2026-12-22T17:14:24.873Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:24.957Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:24.957Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin920184588 network=unix timestamp=2026-12-22T17:14:24.957Z
+2026-12-22T17:14:24.959Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:24.960Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=212
+2026-12-22T17:14:24.960Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:24.960Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/last/cmd/main/main.go", "TMPDIR/last_config.json3984804617"]
+2026-12-22T17:14:24.960Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=243
+2026-12-22T17:14:24.960Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.014Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.014Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin2192211456 network=unix timestamp=2026-12-22T17:14:25.014Z
+2026-12-22T17:14:25.014Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.015Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=243
+2026-12-22T17:14:25.016Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for last
+
+exit code: 0
+
+=== second has no config: harness --plugins=first,noconfig,last
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"running opencost plugin integration test harness"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this program will invoke each plugin in turn, and then will call a validator to confirm the results."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"it is up to plugin implementors to ensure that their plugins edge cases are covered by unit tests."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this harness requires the JSON config for each plugin to be present in secret env vars"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"current working directory: /work"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: first"}
+2026-12-22T17:14:25.057Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json2933043638"]
+2026-12-22T17:14:25.057Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=321
+2026-12-22T17:14:25.057Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.115Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin15730132 network=unix timestamp=2026-12-22T17:14:25.115Z
+2026-12-22T17:14:25.115Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.117Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.118Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=321
+2026-12-22T17:14:25.118Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:25.119Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json2933043638"]
+2026-12-22T17:14:25.119Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=351
+2026-12-22T17:14:25.119Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.180Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.180Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin3622817914 network=unix timestamp=2026-12-22T17:14:25.180Z
+2026-12-22T17:14:25.181Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.182Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=351
+2026-12-22T17:14:25.183Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for first
+
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: noconfig"}
+{"level":"fatal","time":"2026-12-22T17:14:25Z","message":"missing config for plugin noconfig"}
+exit code: 1
+
+=== second fails to start: harness --plugins=first,broken,last
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"running opencost plugin integration test harness"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this program will invoke each plugin in turn, and then will call a validator to confirm the results."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"it is up to plugin implementors to ensure that their plugins edge cases are covered by unit tests."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this harness requires the JSON config for each plugin to be present in secret env vars"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"current working directory: /work"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: first"}
+2026-12-22T17:14:25.223Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json2308462771"]
+2026-12-22T17:14:25.223Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=428
+2026-12-22T17:14:25.223Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.285Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin1513369979 network=unix timestamp=2026-12-22T17:14:25.285Z
+2026-12-22T17:14:25.285Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.286Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.288Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=428
+2026-12-22T17:14:25.289Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:25.289Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json2308462771"]
+2026-12-22T17:14:25.290Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=460
+2026-12-22T17:14:25.290Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.373Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.373Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin1381499839 network=unix timestamp=2026-12-22T17:14:25.373Z
+2026-12-22T17:14:25.374Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: read unix @->TMPDIR/plugin1381499839: read: connection reset by peer"
+2026-12-22T17:14:25.375Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=460
+2026-12-22T17:14:25.377Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for first
+
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: broken"}
+2026-12-22T17:14:25.406Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/broken/cmd/main/main.go", "TMPDIR/broken_config.json927064066"]
+2026-12-22T17:14:25.406Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=519
+2026-12-22T17:14:25.406Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.526Z [DEBUG] plugin.go: fake plugin: cannot start
+2026-12-22T17:14:25.527Z [DEBUG] plugin.go: exit status 1
+2026-12-22T17:14:25.528Z [ERROR] plugin: plugin process exited: plugin=/usr/local/go/bin/go id=519 error="exit status 1"
+{"level":"fatal","time":"2026-12-22T17:14:25Z","message":"Unrecognized remote plugin message: \nFailed to read any lines from plugin's stdout\nThis usually means\n  the plugin was not compiled for this architecture,\n  the plugin is missing dynamic-link libraries necessary to run,\n  the plugin is not executable by this process due to file permissions, or\n  the plugin failed to negotiate the initial go-plugin protocol handshake\n\nAdditional notes about plugin:\n  Path: /usr/local/go/bin/go\n  Mode: -rwxr-xr-x\n  Owner: 0 [root] (current: 0 [root])\n  Group: 0 [root] (current: 0 [root])\n  ELF architecture: EM_AARCH64 (current architecture: arm64)\n"}
+exit code: 1
+
+=== second's validator fails: harness --plugins=first,invalid,last
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"running opencost plugin integration test harness"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this program will invoke each plugin in turn, and then will call a validator to confirm the results."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"it is up to plugin implementors to ensure that their plugins edge cases are covered by unit tests."}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"this harness requires the JSON config for each plugin to be present in secret env vars"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"current working directory: /work"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: first"}
+2026-12-22T17:14:25.545Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json3910762518"]
+2026-12-22T17:14:25.545Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=569
+2026-12-22T17:14:25.545Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.629Z [DEBUG] plugin.go: plugin address: network=unix address=TMPDIR/plugin1034871503 timestamp=2026-12-22T17:14:25.629Z
+2026-12-22T17:14:25.629Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.631Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.632Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=569
+2026-12-22T17:14:25.633Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:25.633Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/first/cmd/main/main.go", "TMPDIR/first_config.json3910762518"]
+2026-12-22T17:14:25.633Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=599
+2026-12-22T17:14:25.633Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.688Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.688Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin769508194 network=unix timestamp=2026-12-22T17:14:25.688Z
+2026-12-22T17:14:25.689Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.690Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=599
+2026-12-22T17:14:25.691Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for first
+
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: invalid"}
+2026-12-22T17:14:25.716Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/invalid/cmd/main/main.go", "TMPDIR/invalid_config.json3151682688"]
+2026-12-22T17:14:25.716Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=656
+2026-12-22T17:14:25.716Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.836Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.836Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin2545132353 network=unix timestamp=2026-12-22T17:14:25.836Z
+2026-12-22T17:14:25.838Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.840Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=656
+2026-12-22T17:14:25.840Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:25.840Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/invalid/cmd/main/main.go", "TMPDIR/invalid_config.json3151682688"]
+2026-12-22T17:14:25.840Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=686
+2026-12-22T17:14:25.840Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.897Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.897Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin2841599672 network=unix timestamp=2026-12-22T17:14:25.897Z
+2026-12-22T17:14:25.898Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.898Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=686
+2026-12-22T17:14:25.899Z [DEBUG] plugin: plugin exited
+{"level":"error","time":"2026-12-22T17:14:25Z","message":"error running validator command: exit status 1\nOutput: fake validator ran for invalid\nexit status 1\n"}
+{"level":"info","time":"2026-12-22T17:14:25Z","message":"Testing plugin: last"}
+2026-12-22T17:14:25.928Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/last/cmd/main/main.go", "TMPDIR/last_config.json3425036246"]
+2026-12-22T17:14:25.928Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=744
+2026-12-22T17:14:25.928Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:25.983Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:25.983Z [DEBUG] plugin.go: plugin address: address=TMPDIR/plugin4172827877 network=unix timestamp=2026-12-22T17:14:25.983Z
+2026-12-22T17:14:25.984Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:25.987Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=744
+2026-12-22T17:14:25.987Z [DEBUG] plugin: plugin exited
+2026-12-22T17:14:25.987Z [DEBUG] plugin: starting plugin: path=/usr/local/go/bin/go args=["go", "run", "/work/pkg/plugins/last/cmd/main/main.go", "TMPDIR/last_config.json3425036246"]
+2026-12-22T17:14:25.987Z [DEBUG] plugin: plugin started: path=/usr/local/go/bin/go pid=774
+2026-12-22T17:14:25.987Z [DEBUG] plugin: waiting for RPC address: plugin=/usr/local/go/bin/go
+2026-12-22T17:14:26.046Z [DEBUG] plugin: using plugin: version=1
+2026-12-22T17:14:26.046Z [DEBUG] plugin.go: plugin address: network=unix address=TMPDIR/plugin1974784446 timestamp=2026-12-22T17:14:26.046Z
+2026-12-22T17:14:26.047Z [DEBUG] plugin.stdio: received EOF, stopping recv loop: err="rpc error: code = Unavailable desc = error reading from server: EOF"
+2026-12-22T17:14:26.048Z [INFO]  plugin: plugin process exited: plugin=/usr/local/go/bin/go id=774
+2026-12-22T17:14:26.049Z [DEBUG] plugin: plugin exited
+Validator output:
+fake validator ran for last
+
+{"level":"fatal","time":"2026-12-22T17:14:26Z","message":"TESTS FAILED - validation errors: 1 error occurred:\n\t* error testing plugin invalid: error running validator command: exit status 1, output: fake validator ran for invalid\nexit status 1\n\n\n"}
+exit code: 1
+
+=== none has a config: harness --plugins=noconfig,missing
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"running opencost plugin integration test harness"}
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"this program will invoke each plugin in turn, and then will call a validator to confirm the results."}
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"it is up to plugin implementors to ensure that their plugins edge cases are covered by unit tests."}
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"this harness requires the JSON config for each plugin to be present in secret env vars"}
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"current working directory: /work"}
+{"level":"info","time":"2026-12-22T17:14:26Z","message":"Testing plugin: noconfig"}
+{"level":"fatal","time":"2026-12-22T17:14:26Z","message":"missing config for plugin noconfig"}
+exit code: 1
+
+=== invalid flag: harness --no-such-flag
+Error: unknown flag: --no-such-flag
+Usage:
+  plugin-harness [flags]
+
+Flags:
+  -h, --help              help for plugin-harness
+  -p, --plugins strings   List of plugins to test (comma-separated)
+
+unknown flag: --no-such-flag
+exit code: 0
+

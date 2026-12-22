@@ -1,0 +1,18 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+go version go1.27.4 linux/arm64
+
+Fake plugins, in the order given: first (works), then the one with the problem, then last (works).
+
+case                                exit code  validated             files left in the temp folder
+all work                            0          first,last            first_daily_response_*, first_hourly_response_*, last_daily_response_*, last_hourly_response_*
+second has no config                1          first                 first_config.json*, first_daily_response_*, first_hourly_response_*
+second fails to start               1          first                 broken_config.json*, first_config.json*, first_daily_response_*, first_hourly_response_*
+second's validator fails            1          first,invalid,last    first_config.json*, first_daily_response_*, first_hourly_response_*, invalid_config.json*, invalid_daily_response_*, invalid_hourly_response_*, last_config.json*, last_daily_response_*, last_hourly_response_*
+none has a config                   1          none                  none
+invalid flag                        0          none                  none
+
+== unit tests in pkg/test: exit code 0
+0 passed, subtests included
+0 failed
+?   	github.com/opencost/opencost-plugins/pkg/test/pkg/executor/main	[no test files]
+?   	github.com/opencost/opencost-plugins/pkg/test/pkg/harness	[no test files]

@@ -1,0 +1,17 @@
+commit: 42d4cc0fbea37ee931689937ae7d15d7431a10c7
+go version go1.27.4 linux/arm64
+
+Fake plugins, in the order given: first (works), then the one with the problem, then last (works).
+
+case                                exit code  validated             files left in the temp folder
+all work                            0          first,last            none
+second has no config                0          first,last            none
+second fails to start               1          first,last            none
+second's validator fails            1          first,invalid,last    none
+none has a config                   1          none                  none
+invalid flag                        1          none                  none
+
+== unit tests in pkg/test: exit code 0
+26 passed, subtests included
+0 failed
+?   	github.com/opencost/opencost-plugins/pkg/test/pkg/harness	[no test files]
