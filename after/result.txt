@@ -1,0 +1,30 @@
+commit: 59dbbe2abe955ec4522c1e1272ecac0922515a74
+
+== output of the "Generate checksums" step, on ubuntu:24.04
+b5b98ac7e08c635a7e54ad7303d3fe9ddc1be85a9c55f4aa741ea51356dabd61  datadog.ocplugin.darwin.amd64
+9ac07c17095bacb75344cc351c817bc7616f01c94f5369ade6609300987a8da4  datadog.ocplugin.darwin.arm64
+921758de3e246dfdf2922608e7a48e603747ceb4c50ec0bb31ccd4314498a695  datadog.ocplugin.linux.amd64
+c6839c38b244db6107c2fb56e8841f81a16ab78b0f7fbebb67bcad22d51513fb  datadog.ocplugin.linux.arm64
+70763b7203253d19bdc766dbb32ecc24e2f48dcfa6f74a721682abc9f2dae911  mongodb-atlas.ocplugin.darwin.amd64
+4592fb3179d298cde86ba275c52dce30c13bcc61719a6c1a798b57fefb7bda5b  mongodb-atlas.ocplugin.darwin.arm64
+d902a7aeb48f976c4aebf27831d0d291ef2ac755eff997321c3eef45b1eda02c  mongodb-atlas.ocplugin.linux.amd64
+14ae6843aedbd3ad22250fd1d1bd0a3f03c9e54b2b023e2919ff33ae3cf6c7cb  mongodb-atlas.ocplugin.linux.arm64
+50e35e2a8ea5ebc9cb33a6be91b144ea39e81708945f117dd163eebe98f75305  openai.ocplugin.darwin.amd64
+caacec645c48ed571a9962a8d58c87930e4ba00e9397b4509068a492db9d87c1  openai.ocplugin.darwin.arm64
+b4b38b05e7209b0d3f0373f308e115da440a8ad17b7c6a0cdabb379ea3107152  openai.ocplugin.linux.amd64
+59a505077c5bf89f3d31bba0ab0ea4fb94abeea3451c9ba127a8fc585c0f3a83  openai.ocplugin.linux.arm64
+
+== files the release would upload (build/*)
+checksums.txt
+datadog.ocplugin.darwin.amd64
+datadog.ocplugin.darwin.arm64
+datadog.ocplugin.linux.amd64
+datadog.ocplugin.linux.arm64
+mongodb-atlas.ocplugin.darwin.amd64
+mongodb-atlas.ocplugin.darwin.arm64
+mongodb-atlas.ocplugin.linux.amd64
+mongodb-atlas.ocplugin.linux.arm64
+openai.ocplugin.darwin.amd64
+openai.ocplugin.darwin.arm64
+openai.ocplugin.linux.amd64
+openai.ocplugin.linux.arm64

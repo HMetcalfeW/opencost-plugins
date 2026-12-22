@@ -1,0 +1,8 @@
+== datadog.ocplugin.linux.amd64 as published
+datadog.ocplugin.linux.amd64: OK
+exit code: 0
+
+== same file, same size, byte 1000 changed (1 byte differs)
+datadog.ocplugin.linux.amd64: FAILED
+sha256sum: WARNING: 1 of 1 computed checksums did NOT match
+exit code: 1

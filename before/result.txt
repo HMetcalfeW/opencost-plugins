@@ -1,0 +1,17 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+
+== the workflow has no "Generate checksums" step
+
+== files the release would upload (build/*)
+datadog.ocplugin.darwin.amd64
+datadog.ocplugin.darwin.arm64
+datadog.ocplugin.linux.amd64
+datadog.ocplugin.linux.arm64
+mongodb-atlas.ocplugin.darwin.amd64
+mongodb-atlas.ocplugin.darwin.arm64
+mongodb-atlas.ocplugin.linux.amd64
+mongodb-atlas.ocplugin.linux.arm64
+openai.ocplugin.darwin.amd64
+openai.ocplugin.darwin.arm64
+openai.ocplugin.linux.amd64
+openai.ocplugin.linux.arm64

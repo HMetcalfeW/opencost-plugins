@@ -1,0 +1,16 @@
+== every file against checksums.txt, on ubuntu:24.04
+datadog.ocplugin.darwin.amd64: OK
+datadog.ocplugin.darwin.arm64: OK
+datadog.ocplugin.linux.amd64: OK
+datadog.ocplugin.linux.arm64: OK
+mongodb-atlas.ocplugin.darwin.amd64: OK
+mongodb-atlas.ocplugin.darwin.arm64: OK
+mongodb-atlas.ocplugin.linux.amd64: OK
+mongodb-atlas.ocplugin.linux.arm64: OK
+openai.ocplugin.darwin.amd64: OK
+openai.ocplugin.darwin.arm64: OK
+openai.ocplugin.linux.amd64: OK
+openai.ocplugin.linux.arm64: OK
+
+== checksums.txt against the SHA-256 that GitHub records for each file
+identical, 12 files
