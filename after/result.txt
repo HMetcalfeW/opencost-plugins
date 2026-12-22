@@ -1,0 +1,24 @@
+commit: 9df29a903910b36afdc4206bdc6a84c875abf294
+
+== needs-follow-up: what the bot does, by the role of the person who acted
+   (* marks a cell that differs from the table in the PR)
+                          none      read      triage    write     maintain  admin     
+issues opened             add       add       -         -         -         -         
+issues reopened           add       add       -         -         -         -         
+issue_comment created     add       add       remove    remove    remove    remove    
+issues closed             remove    remove    remove    remove    remove    remove    
+48 of 48 runs as intended (4 events, 6 roles, label present and absent)
+
+== needs-triage, on a new issue
+label change: add, exit codes [0]
+gh api --method POST repos/opencost/opencost-plugins/issues/62/labels -f labels[]=needs-triage
+
+== when a GitHub API call fails
+case                                              job     label before  label afterwards
+role lookup answers 403, comment                  fails   present       present
+role lookup answers 404, comment                  fails   present       present
+role lookup has no network, new issue             fails   present       present
+role lookup would fail, issue closed              passes  present       gone
+label already gone (404), maintainer comment      passes  gone          gone
+removing the label answers 403, issue closed      fails   present       present
+adding the label answers 403, comment             fails   present       present

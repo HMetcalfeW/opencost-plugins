@@ -1,0 +1,4 @@
+#!/bin/sh
+# GitHub's answer to the old membership check, for every user, as seen in the logs of
+# https://github.com/opencost/opencost-plugins/actions/runs/50608291549
+printf 'HTTP/2 303 \r\ncontent-length: 0\r\n\r\n'

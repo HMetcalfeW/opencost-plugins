@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Fake gh: records the call, keeps the label in a file, and can fail the way gh does."""
+import json, os, sys
+
+args = sys.argv[1:]
+with open(os.environ["FAKE_LOG"], "a") as f:
+    f.write("gh " + " ".join(args) + "\n")
+
+
+def fail(how):
+    if how == "network":
+        sys.exit("error connecting to api.github.com")
+    print(json.dumps({"message": "fake failure", "status": how}))
+    sys.stderr.write(f"gh: fake failure (HTTP {how})\n")
+    sys.exit(1)
+
+
+if args[1].endswith("/collaborators/the-actor/permission") and args[2:] == ["--jq", ".user.permissions.triage"]:
+    if os.environ["FAKE_LOOKUP"] != "ok":
+        fail(os.environ["FAKE_LOOKUP"])
+    print("true" if os.environ["FAKE_ROLE"] in ("triage", "write", "maintain", "admin") else "false")
+elif args[1] == "--method" and args[2] in ("POST", "DELETE"):
+    label = os.environ["FAKE_LABEL"]
+    if os.environ["FAKE_CHANGE"] != "ok":
+        fail(os.environ["FAKE_CHANGE"])
+    if args[2] == "DELETE" and open(label).read() == "no":
+        fail("404")
+    open(label, "w").write("yes" if args[2] == "POST" else "no")
+else:
+    sys.exit(f"fake gh: unexpected call {args}")

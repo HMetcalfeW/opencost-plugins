@@ -1,0 +1,14 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+
+== needs-follow-up: what the bot does, by the role of the person who acted
+   (* marks a cell that differs from the table in the PR)
+                          none      read      triage    write     maintain  admin     
+issues opened             add       add       add*      add*      add*      add*      
+issues reopened           add       add       add*      add*      add*      add*      
+issue_comment created     add       add       add*      add*      add*      add*      
+issues closed             remove    remove    remove    remove    remove    remove    
+24 of 48 runs as intended (4 events, 6 roles, label present and absent)
+
+== needs-triage, on a new issue
+label change: add, exit codes [0]
+made by a third-party action, not run here
