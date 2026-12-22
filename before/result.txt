@@ -1,0 +1,25 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+
+== actions not pinned to a commit, in the three workflows this PR changes
+build-and-publish-release.yml:13:         uses: actions/checkout@v4
+build-and-publish-release.yml:18:        uses: extractions/setup-just@v2
+build-and-publish-release.yml:21:        uses: actions/setup-go@v5
+build-and-publish-release.yml:27:        uses: actions/cache@v4
+build-and-publish-release.yml:39:        uses: softprops/action-gh-release@v2
+build-test.yaml:16:      - uses: actions/checkout@v4
+build-test.yaml:22:        uses: extractions/setup-just@v2
+build-test.yaml:26:        uses: actions/setup-go@v5
+build-test.yaml:32:        uses: actions/cache@v4
+build-test.yaml:58:        uses: actions/upload-artifact@v4
+stale.yml:10:      - uses: actions/stale@v9
+
+== token permissions
+build-and-publish-release.yml: "not set, so the repo default applies"
+build-test.yaml: "not set, so the repo default applies"
+stale.yml: "not set, so the repo default applies"
+
+== actionlint 1.7.12
+.github/workflows/build-test.yaml:52:9: shellcheck reported issue in this script: SC2086:info:1:6: Double quote to prevent globbing and word splitting [shellcheck]
+.github/workflows/build-test.yaml:52:9: shellcheck reported issue in this script: SC2086:info:2:6: Double quote to prevent globbing and word splitting [shellcheck]
+.github/workflows/build-test.yaml:52:9: shellcheck reported issue in this script: SC2086:info:3:6: Double quote to prevent globbing and word splitting [shellcheck]
+exit code: 1

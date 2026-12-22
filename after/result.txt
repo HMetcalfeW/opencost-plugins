@@ -1,0 +1,15 @@
+commit: 6a51cdc855d70922102a7142dc3be0f64a860ae4
+
+== actions not pinned to a commit, in the three workflows this PR changes
+none
+
+== token permissions
+build-and-publish-release.yml: "not set, so the repo default applies"
+build-test.yaml: {"contents":"read"}
+stale.yml: {"actions":"write","issues":"write","pull-requests":"write"}
+
+== actionlint 1.7.12
+.github/workflows/build-test.yaml:55:9: shellcheck reported issue in this script: SC2086:info:1:6: Double quote to prevent globbing and word splitting [shellcheck]
+.github/workflows/build-test.yaml:55:9: shellcheck reported issue in this script: SC2086:info:2:6: Double quote to prevent globbing and word splitting [shellcheck]
+.github/workflows/build-test.yaml:55:9: shellcheck reported issue in this script: SC2086:info:3:6: Double quote to prevent globbing and word splitting [shellcheck]
+exit code: 1
