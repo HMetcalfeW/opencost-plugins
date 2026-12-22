@@ -1,0 +1,39 @@
+main: dd5a24bdf131210204e397558a79bc569928febc
+
+#53 fails: missing from manifest: planetscale
+#59 passes
+#61 fails: missing from manifest: snowflake
+#64 fails: missing from manifest: snowflake
+#65 fails: missing from manifest: github
+#66 passes
+#67 fails: missing from manifest: fastly
+#69 fails: missing from manifest: genai
+#71 passes
+#72 passes
+#73 passes
+#74 passes
+#75 passes
+#76 passes
+#78 fails: missing from manifest: fastly
+#79 fails: missing from manifest: confluent
+#80 fails: missing from manifest: githubbilling
+#81 fails: missing from manifest: cloudamqp
+#86 passes
+#87 fails: missing from manifest: ocost-splitter
+#88 passes
+#91 passes
+#92 passes
+#93 passes
+#94 passes
+#95 passes
+#96 passes
+#97 passes
+#98 passes
+#100 passes
+#101 passes
+#102 passes
+#103 passes
+#104 passes
+#105 passes
+#106 passes
+#107 passes
