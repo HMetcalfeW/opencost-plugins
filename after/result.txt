@@ -1,0 +1,43 @@
+commit: 38217daecf1888e1572abc62e950b52ecdc48f5b
+
+plugins in manifest: datadog, mongodb-atlas, openai, openrouter
+
+go version go1.27.5 darwin/arm64
+
+== go vet ./...
+exit code: 0
+
+== gofmt -l .
+exit code: 0
+
+== go test -count=1 -cover ./...
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/main	3.385s	coverage: 88.9% of statements
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/validator/main	0.511s	coverage: 60.3% of statements
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/openrouterplugin	5.993s	coverage: 100.0% of statements
+exit code: 0
+
+== go test -count=1 -race ./...
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/main	7.667s
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/validator/main	1.953s
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/openrouterplugin	6.753s
+exit code: 0
+
+== CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -o ../../../plugin.bin ./cmd/main && echo built linux/amd64
+built linux/amd64
+exit code: 0
+
+== CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -o ../../../plugin.bin ./cmd/main && echo built linux/arm64
+built linux/arm64
+exit code: 0
+
+== CGO_ENABLED=0 GOOS=darwin GOARCH=amd64 go build -o ../../../plugin.bin ./cmd/main && echo built darwin/amd64
+built darwin/amd64
+exit code: 0
+
+== CGO_ENABLED=0 GOOS=darwin GOARCH=arm64 go build -o ../../../plugin.bin ./cmd/main && echo built darwin/arm64
+built darwin/arm64
+exit code: 0
+
+== go test -v, in unit-tests.txt
+158 passed, subtests included
+0 failed

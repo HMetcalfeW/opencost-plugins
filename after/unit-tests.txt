@@ -1,0 +1,412 @@
+=== RUN   TestNewCostSource
+--- PASS: TestNewCostSource (0.00s)
+=== RUN   TestOneDay
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestOneDay (0.00s)
+=== RUN   TestWindows
+=== RUN   TestWindows/seven_days
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestWindows/today_and_a_future_day
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter request has no completed day in the last 30"}
+=== RUN   TestWindows/yesterday_plus_today
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestWindows/older_than_the_history
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter request has no completed day in the last 30"}
+=== RUN   TestWindows/reaches_past_the_history
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-11-15: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestWindows/ends_mid-day
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestWindows/starts_after_midnight
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestWindows/end_before_start
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter request has no completed day in the last 30"}
+--- PASS: TestWindows (0.00s)
+    --- PASS: TestWindows/seven_days (0.00s)
+    --- PASS: TestWindows/today_and_a_future_day (0.00s)
+    --- PASS: TestWindows/yesterday_plus_today (0.00s)
+    --- PASS: TestWindows/older_than_the_history (0.00s)
+    --- PASS: TestWindows/reaches_past_the_history (0.00s)
+    --- PASS: TestWindows/ends_mid-day (0.00s)
+    --- PASS: TestWindows/starts_after_midnight (0.00s)
+    --- PASS: TestWindows/end_before_start (0.00s)
+=== RUN   TestIgnoredRequests
+=== RUN   TestIgnoredRequests/hourly
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter plugin only supports daily resolution, not 1h0m0s"}
+=== RUN   TestIgnoredRequests/zero_resolution
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter plugin only supports daily resolution, not 0s"}
+=== RUN   TestIgnoredRequests/48h_resolution
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter plugin only supports daily resolution, not 48h0m0s"}
+=== RUN   TestIgnoredRequests/no_start
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter request has no start or end"}
+=== RUN   TestIgnoredRequests/no_end
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter request has no start or end"}
+=== RUN   TestIgnoredRequests/no_resolution
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter plugin only supports daily resolution, not 0s"}
+--- PASS: TestIgnoredRequests (0.00s)
+    --- PASS: TestIgnoredRequests/hourly (0.00s)
+    --- PASS: TestIgnoredRequests/zero_resolution (0.00s)
+    --- PASS: TestIgnoredRequests/48h_resolution (0.00s)
+    --- PASS: TestIgnoredRequests/no_start (0.00s)
+    --- PASS: TestIgnoredRequests/no_end (0.00s)
+    --- PASS: TestIgnoredRequests/no_resolution (0.00s)
+=== RUN   TestOldestAndOtherDays
+=== RUN   TestOldestAndOtherDays/oldest_with_rows
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-11-15: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestOldestAndOtherDays/oldest_with_no_rows
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter has nothing for 2026-11-15, leaving it out"}
+=== RUN   TestOldestAndOtherDays/oldest_with_400
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter has nothing for 2026-11-15, leaving it out"}
+=== RUN   TestOldestAndOtherDays/oldest_with_404
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter has nothing for 2026-11-15, leaving it out"}
+=== RUN   TestOldestAndOtherDays/oldest_with_500
+=== RUN   TestOldestAndOtherDays/oldest_with_a_dropped_connection
+=== RUN   TestOldestAndOtherDays/other_day_with_no_rows
+=== RUN   TestOldestAndOtherDays/other_day_with_only_BYOK_spend
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-11-16: 4.000000 USD of BYOK spend is excluded, the upstream provider bills it"}
+=== RUN   TestOldestAndOtherDays/other_day_with_400
+=== RUN   TestOldestAndOtherDays/other_day_with_404
+--- PASS: TestOldestAndOtherDays (0.05s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_rows (0.00s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_no_rows (0.00s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_400 (0.00s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_404 (0.00s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_500 (0.02s)
+    --- PASS: TestOldestAndOtherDays/oldest_with_a_dropped_connection (0.02s)
+    --- PASS: TestOldestAndOtherDays/other_day_with_no_rows (0.00s)
+    --- PASS: TestOldestAndOtherDays/other_day_with_only_BYOK_spend (0.00s)
+    --- PASS: TestOldestAndOtherDays/other_day_with_400 (0.00s)
+    --- PASS: TestOldestAndOtherDays/other_day_with_404 (0.01s)
+=== RUN   TestOldestDayLeftOutDoesNotStopTheCall
+{"level":"debug","time":"2026-12-22T12:16:56-05:00","message":"openrouter has nothing for 2026-11-15, leaving it out"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-11-16: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestOldestDayLeftOutDoesNotStopTheCall (0.00s)
+=== RUN   TestMidnightDuringACall
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestMidnightDuringACall (0.00s)
+=== RUN   TestFailedDayLeavesTheOthers
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestFailedDayLeavesTheOthers (0.02s)
+=== RUN   TestRejectedKeyStopsTheCall
+=== RUN   TestRejectedKeyStopsTheCall/Unauthorized
+=== RUN   TestRejectedKeyStopsTheCall/Forbidden
+--- PASS: TestRejectedKeyStopsTheCall (0.00s)
+    --- PASS: TestRejectedKeyStopsTheCall/Unauthorized (0.00s)
+    --- PASS: TestRejectedKeyStopsTheCall/Forbidden (0.00s)
+=== RUN   TestCallTimeout
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestCallTimeout (0.20s)
+=== RUN   TestConcurrentCalls
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-08: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-09: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-10: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-11: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-12: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-13: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+{"level":"info","time":"2026-12-22T12:16:56-05:00","message":"openrouter 2026-12-14: 9.500000 USD of BYOK spend is excluded, the upstream provider bills it"}
+--- PASS: TestConcurrentCalls (0.00s)
+=== RUN   TestBuildCostsFields
+--- PASS: TestBuildCostsFields (0.00s)
+=== RUN   TestBuildCostsZeroAndBYOK
+=== RUN   TestBuildCostsZeroAndBYOK/usage_only
+=== RUN   TestBuildCostsZeroAndBYOK/usage_and_BYOK
+=== RUN   TestBuildCostsZeroAndBYOK/BYOK_only
+=== RUN   TestBuildCostsZeroAndBYOK/neither
+=== RUN   TestBuildCostsZeroAndBYOK/BYOK_over_all_rows
+--- PASS: TestBuildCostsZeroAndBYOK (0.00s)
+    --- PASS: TestBuildCostsZeroAndBYOK/usage_only (0.00s)
+    --- PASS: TestBuildCostsZeroAndBYOK/usage_and_BYOK (0.00s)
+    --- PASS: TestBuildCostsZeroAndBYOK/BYOK_only (0.00s)
+    --- PASS: TestBuildCostsZeroAndBYOK/neither (0.00s)
+    --- PASS: TestBuildCostsZeroAndBYOK/BYOK_over_all_rows (0.00s)
+=== RUN   TestBuildCostsIDs
+=== RUN   TestBuildCostsIDs/model
+=== RUN   TestBuildCostsIDs/workspace
+=== RUN   TestBuildCostsIDs/endpoint
+=== RUN   TestBuildCostsIDs/provider
+=== RUN   TestBuildCostsIDs/permaslug
+--- PASS: TestBuildCostsIDs (0.00s)
+    --- PASS: TestBuildCostsIDs/model (0.00s)
+    --- PASS: TestBuildCostsIDs/workspace (0.00s)
+    --- PASS: TestBuildCostsIDs/endpoint (0.00s)
+    --- PASS: TestBuildCostsIDs/provider (0.00s)
+    --- PASS: TestBuildCostsIDs/permaslug (0.00s)
+=== RUN   TestBuildCostsMissingNames
+=== RUN   TestBuildCostsMissingNames/no_workspace
+=== RUN   TestBuildCostsMissingNames/empty_workspace
+=== RUN   TestBuildCostsMissingNames/no_endpoint
+=== RUN   TestBuildCostsMissingNames/no_provider
+=== RUN   TestBuildCostsMissingNames/no_model
+=== RUN   TestBuildCostsMissingNames/no_permaslug
+=== RUN   TestBuildCostsMissingNames/no_model_or_permaslug
+--- PASS: TestBuildCostsMissingNames (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_workspace (0.00s)
+    --- PASS: TestBuildCostsMissingNames/empty_workspace (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_endpoint (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_provider (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_model (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_permaslug (0.00s)
+    --- PASS: TestBuildCostsMissingNames/no_model_or_permaslug (0.00s)
+=== RUN   TestBuildCostsNumbers
+--- PASS: TestBuildCostsNumbers (0.00s)
+=== RUN   TestGetOpenRouterConfig
+=== RUN   TestGetOpenRouterConfig/valid
+=== RUN   TestGetOpenRouterConfig/default_log_level
+=== RUN   TestGetOpenRouterConfig/key_trimmed
+=== RUN   TestGetOpenRouterConfig/invalid_JSON
+=== RUN   TestGetOpenRouterConfig/empty_key
+=== RUN   TestGetOpenRouterConfig/blank_key
+=== RUN   TestGetOpenRouterConfig/missing_file
+--- PASS: TestGetOpenRouterConfig (1.73s)
+    --- PASS: TestGetOpenRouterConfig/valid (0.43s)
+    --- PASS: TestGetOpenRouterConfig/default_log_level (0.21s)
+    --- PASS: TestGetOpenRouterConfig/key_trimmed (0.13s)
+    --- PASS: TestGetOpenRouterConfig/invalid_JSON (0.30s)
+    --- PASS: TestGetOpenRouterConfig/empty_key (0.26s)
+    --- PASS: TestGetOpenRouterConfig/blank_key (0.25s)
+    --- PASS: TestGetOpenRouterConfig/missing_file (0.15s)
+=== RUN   TestBinary
+=== RUN   TestBinary/serves
+=== RUN   TestBinary/no_key
+=== RUN   TestBinary/invalid_log_level
+--- PASS: TestBinary (2.96s)
+    --- PASS: TestBinary/serves (0.87s)
+    --- PASS: TestBinary/no_key (0.25s)
+    --- PASS: TestBinary/invalid_log_level (0.20s)
+PASS
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/main	5.322s
+=== RUN   TestValidate
+=== RUN   TestValidate/good,_with_an_empty_hourly_list
+=== RUN   TestValidate/good,_with_a_day_without_usage
+=== RUN   TestValidate/no_daily_responses
+=== RUN   TestValidate/daily_errors
+=== RUN   TestValidate/hourly_errors
+=== RUN   TestValidate/wrong_domain
+=== RUN   TestValidate/not_starting_at_midnight
+=== RUN   TestValidate/longer_than_a_day
+=== RUN   TestValidate/negative_cost
+=== RUN   TestValidate/empty_ID
+=== RUN   TestValidate/repeated_ID
+=== RUN   TestValidate/zero_total
+=== RUN   TestValidate/hourly_cost
+--- PASS: TestValidate (0.00s)
+    --- PASS: TestValidate/good,_with_an_empty_hourly_list (0.00s)
+    --- PASS: TestValidate/good,_with_a_day_without_usage (0.00s)
+    --- PASS: TestValidate/no_daily_responses (0.00s)
+    --- PASS: TestValidate/daily_errors (0.00s)
+    --- PASS: TestValidate/hourly_errors (0.00s)
+    --- PASS: TestValidate/wrong_domain (0.00s)
+    --- PASS: TestValidate/not_starting_at_midnight (0.00s)
+    --- PASS: TestValidate/longer_than_a_day (0.00s)
+    --- PASS: TestValidate/negative_cost (0.00s)
+    --- PASS: TestValidate/empty_ID (0.00s)
+    --- PASS: TestValidate/repeated_ID (0.00s)
+    --- PASS: TestValidate/zero_total (0.00s)
+    --- PASS: TestValidate/hourly_cost (0.00s)
+=== RUN   TestUnmarshal
+--- PASS: TestUnmarshal (0.00s)
+PASS
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/cmd/validator/main	0.814s
+=== RUN   TestNewClient
+--- PASS: TestNewClient (1.60s)
+=== RUN   TestGetActivityRows
+=== RUN   TestGetActivityRows/every_field
+=== RUN   TestGetActivityRows/no_usage_that_day
+=== RUN   TestGetActivityRows/no_names,_tokens_or_BYOK
+=== RUN   TestGetActivityRows/null_tokens_and_BYOK
+--- PASS: TestGetActivityRows (0.00s)
+    --- PASS: TestGetActivityRows/every_field (0.00s)
+    --- PASS: TestGetActivityRows/no_usage_that_day (0.00s)
+    --- PASS: TestGetActivityRows/no_names,_tokens_or_BYOK (0.00s)
+    --- PASS: TestGetActivityRows/null_tokens_and_BYOK (0.00s)
+=== RUN   TestGetActivityBadReply
+=== RUN   TestGetActivityBadReply/data_missing
+=== RUN   TestGetActivityBadReply/data_null
+=== RUN   TestGetActivityBadReply/body_null
+=== RUN   TestGetActivityBadReply/data_not_an_array
+=== RUN   TestGetActivityBadReply/invalid_JSON
+=== RUN   TestGetActivityBadReply/not_JSON
+=== RUN   TestGetActivityBadReply/wrong_row_date
+=== RUN   TestGetActivityBadReply/row_date_missing
+=== RUN   TestGetActivityBadReply/row_null
+=== RUN   TestGetActivityBadReply/usage_missing
+=== RUN   TestGetActivityBadReply/usage_null
+=== RUN   TestGetActivityBadReply/usage_renamed_by_case
+=== RUN   TestGetActivityBadReply/another_key_that_differs_by_case
+=== RUN   TestGetActivityBadReply/one_bad_row_among_good_ones
+=== RUN   TestGetActivityBadReply/usage_negative
+=== RUN   TestGetActivityBadReply/usage_a_string
+=== RUN   TestGetActivityBadReply/fractional_token_count
+--- PASS: TestGetActivityBadReply (0.01s)
+    --- PASS: TestGetActivityBadReply/data_missing (0.00s)
+    --- PASS: TestGetActivityBadReply/data_null (0.00s)
+    --- PASS: TestGetActivityBadReply/body_null (0.00s)
+    --- PASS: TestGetActivityBadReply/data_not_an_array (0.00s)
+    --- PASS: TestGetActivityBadReply/invalid_JSON (0.00s)
+    --- PASS: TestGetActivityBadReply/not_JSON (0.00s)
+    --- PASS: TestGetActivityBadReply/wrong_row_date (0.00s)
+    --- PASS: TestGetActivityBadReply/row_date_missing (0.00s)
+    --- PASS: TestGetActivityBadReply/row_null (0.00s)
+    --- PASS: TestGetActivityBadReply/usage_missing (0.00s)
+    --- PASS: TestGetActivityBadReply/usage_null (0.00s)
+    --- PASS: TestGetActivityBadReply/usage_renamed_by_case (0.00s)
+    --- PASS: TestGetActivityBadReply/another_key_that_differs_by_case (0.00s)
+    --- PASS: TestGetActivityBadReply/one_bad_row_among_good_ones (0.00s)
+    --- PASS: TestGetActivityBadReply/usage_negative (0.00s)
+    --- PASS: TestGetActivityBadReply/usage_a_string (0.00s)
+    --- PASS: TestGetActivityBadReply/fractional_token_count (0.00s)
+=== RUN   TestGetActivityRetries
+=== RUN   TestGetActivityRetries/500_then_200
+=== RUN   TestGetActivityRetries/429_then_200
+=== RUN   TestGetActivityRetries/connection_closed_then_200
+=== RUN   TestGetActivityRetries/body_cut_short_then_200
+--- PASS: TestGetActivityRetries (0.02s)
+    --- PASS: TestGetActivityRetries/500_then_200 (0.00s)
+    --- PASS: TestGetActivityRetries/429_then_200 (0.01s)
+    --- PASS: TestGetActivityRetries/connection_closed_then_200 (0.01s)
+    --- PASS: TestGetActivityRetries/body_cut_short_then_200 (0.01s)
+=== RUN   TestGetActivityRefusedConnection
+=== RUN   TestGetActivityRefusedConnection/once
+=== RUN   TestGetActivityRefusedConnection/every_time
+--- PASS: TestGetActivityRefusedConnection (0.21s)
+    --- PASS: TestGetActivityRefusedConnection/once (0.01s)
+    --- PASS: TestGetActivityRefusedConnection/every_time (0.20s)
+=== RUN   TestGetActivityStatus
+=== RUN   TestGetActivityStatus/201_error_body
+=== RUN   TestGetActivityStatus/201_other_JSON
+=== RUN   TestGetActivityStatus/201_not_JSON
+=== RUN   TestGetActivityStatus/201_cut_short
+=== RUN   TestGetActivityStatus/304_error_body
+=== RUN   TestGetActivityStatus/304_other_JSON
+=== RUN   TestGetActivityStatus/304_not_JSON
+=== RUN   TestGetActivityStatus/304_cut_short
+=== RUN   TestGetActivityStatus/429_error_body
+=== RUN   TestGetActivityStatus/429_other_JSON
+=== RUN   TestGetActivityStatus/429_not_JSON
+=== RUN   TestGetActivityStatus/429_cut_short
+=== RUN   TestGetActivityStatus/502_error_body
+=== RUN   TestGetActivityStatus/502_other_JSON
+=== RUN   TestGetActivityStatus/502_not_JSON
+=== RUN   TestGetActivityStatus/502_cut_short
+=== RUN   TestGetActivityStatus/400_error_body
+=== RUN   TestGetActivityStatus/400_other_JSON
+=== RUN   TestGetActivityStatus/400_not_JSON
+=== RUN   TestGetActivityStatus/400_cut_short
+=== RUN   TestGetActivityStatus/401_error_body
+=== RUN   TestGetActivityStatus/401_other_JSON
+=== RUN   TestGetActivityStatus/401_not_JSON
+=== RUN   TestGetActivityStatus/401_cut_short
+=== RUN   TestGetActivityStatus/403_error_body
+=== RUN   TestGetActivityStatus/403_other_JSON
+=== RUN   TestGetActivityStatus/403_not_JSON
+=== RUN   TestGetActivityStatus/403_cut_short
+=== RUN   TestGetActivityStatus/404_error_body
+=== RUN   TestGetActivityStatus/404_other_JSON
+=== RUN   TestGetActivityStatus/404_not_JSON
+=== RUN   TestGetActivityStatus/404_cut_short
+=== RUN   TestGetActivityStatus/500_error_body
+=== RUN   TestGetActivityStatus/500_other_JSON
+=== RUN   TestGetActivityStatus/500_not_JSON
+=== RUN   TestGetActivityStatus/500_cut_short
+--- PASS: TestGetActivityStatus (2.44s)
+    --- PASS: TestGetActivityStatus/201_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/201_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/201_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/201_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/304_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/304_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/304_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/304_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/429_error_body (0.20s)
+    --- PASS: TestGetActivityStatus/429_other_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/429_not_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/429_cut_short (0.20s)
+    --- PASS: TestGetActivityStatus/502_error_body (0.21s)
+    --- PASS: TestGetActivityStatus/502_other_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/502_not_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/502_cut_short (0.20s)
+    --- PASS: TestGetActivityStatus/400_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/400_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/400_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/400_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/401_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/401_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/401_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/401_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/403_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/403_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/403_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/403_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/404_error_body (0.00s)
+    --- PASS: TestGetActivityStatus/404_other_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/404_not_JSON (0.00s)
+    --- PASS: TestGetActivityStatus/404_cut_short (0.00s)
+    --- PASS: TestGetActivityStatus/500_error_body (0.20s)
+    --- PASS: TestGetActivityStatus/500_other_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/500_not_JSON (0.20s)
+    --- PASS: TestGetActivityStatus/500_cut_short (0.20s)
+=== RUN   TestGetActivityNoTokenLeft
+--- PASS: TestGetActivityNoTokenLeft (0.00s)
+=== RUN   TestContextCancelledDuringWait
+--- PASS: TestContextCancelledDuringWait (0.02s)
+=== RUN   TestLongMessageIsCutByRunes
+--- PASS: TestLongMessageIsCutByRunes (0.00s)
+PASS
+ok  	github.com/opencost/opencost-plugins/pkg/plugins/openrouter/openrouterplugin	4.920s

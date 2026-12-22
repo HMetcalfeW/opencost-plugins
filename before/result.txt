@@ -1,0 +1,4 @@
+commit: dd5a24bdf131210204e397558a79bc569928febc
+
+plugins in manifest: datadog, mongodb-atlas, openai
+pkg/plugins/openrouter: not there
