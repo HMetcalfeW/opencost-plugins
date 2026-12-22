@@ -1,0 +1,14 @@
+commit: e610db7a6044bb609df82e513c8ced90ea772797
+
+== can the step "run integration tests" read the secret?
+DATADOG_CONFIG        yes
+MONGODB_ATLAS_CONFIG  yes
+OPENAI_CONFIG         yes
+GH_SSH_KEY            no
+SLACK_WEBHOOK         no
+github_token          no
+
+== third-party access and token
+job uses secrets-to-env-action: no
+token permissions: {"contents":"read"}
+checkout keeps its credentials on disk: no
