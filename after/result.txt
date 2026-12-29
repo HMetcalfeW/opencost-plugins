@@ -1,17 +1,20 @@
-commit: 42d4cc0fbea37ee931689937ae7d15d7431a10c7
+commit: e6cf07e06bd374cf21246464d9efbd78219715ab
 go version go1.27.4 linux/arm64
 
 Fake plugins, in the order given: first (works), then the one with the problem, then last (works).
 
-case                                exit code  validated             files left in the temp folder
-all work                            0          first,last            none
-second has no config                0          first,last            none
-second fails to start               1          first,last            none
-second's validator fails            1          first,invalid,last    none
-none has a config                   1          none                  none
-invalid flag                        1          none                  none
+A run that is still going after 180 seconds is stopped and shown as 'stopped'.
+
+case                              exit code  seconds  validated             still running   files left in the temp folder
+all work                          0          2        first,last            none            none
+second has no config              0          1        first,last            none            none
+second fails to start             1          2        first,last            none            none
+second hangs while starting       1          63       first,last            none            none
+second crashes while answering    1          3        first,last            none            none
+second's validator fails          1          3        first,invalid,last    none            none
+none has a config                 1          0        none                  none            none
+invalid flag                      1          0        none                  none            none
 
 == unit tests in pkg/test: exit code 0
-26 passed, subtests included
+39 passed, subtests included
 0 failed
-?   	github.com/opencost/opencost-plugins/pkg/test/pkg/harness	[no test files]

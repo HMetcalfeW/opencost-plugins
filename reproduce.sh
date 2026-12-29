@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 BEFORE=dd5a24bdf131210204e397558a79bc569928febc   # main
-AFTER=42d4cc0fbea37ee931689937ae7d15d7431a10c7   # this PR
+AFTER=e6cf07e06bd374cf21246464d9efbd78219715ab   # this PR
 REPO=https://github.com/HMetcalfeW/opencost-plugins.git
 
 mkdir -p work before after

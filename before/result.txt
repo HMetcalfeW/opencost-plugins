@@ -3,13 +3,17 @@ go version go1.27.4 linux/arm64
 
 Fake plugins, in the order given: first (works), then the one with the problem, then last (works).
 
-case                                exit code  validated             files left in the temp folder
-all work                            0          first,last            first_daily_response_*, first_hourly_response_*, last_daily_response_*, last_hourly_response_*
-second has no config                1          first                 first_config.json*, first_daily_response_*, first_hourly_response_*
-second fails to start               1          first                 broken_config.json*, first_config.json*, first_daily_response_*, first_hourly_response_*
-second's validator fails            1          first,invalid,last    first_config.json*, first_daily_response_*, first_hourly_response_*, invalid_config.json*, invalid_daily_response_*, invalid_hourly_response_*, last_config.json*, last_daily_response_*, last_hourly_response_*
-none has a config                   1          none                  none
-invalid flag                        0          none                  none
+A run that is still going after 180 seconds is stopped and shown as 'stopped'.
+
+case                              exit code  seconds  validated             still running   files left in the temp folder
+all work                          0          0        first,last            none            first_daily_response_*, first_hourly_response_*, last_daily_response_*, last_hourly_response_*
+second has no config              1          0        first                 none            first_config.json*, first_daily_response_*, first_hourly_response_*
+second fails to start             1          1        first                 none            broken_config.json*, first_config.json*, first_daily_response_*, first_hourly_response_*
+second hangs while starting       1          60       first                 stuck           first_config.json*, first_daily_response_*, first_hourly_response_*, stuck_config.json*
+second crashes while answering    0          0        crashing,first,last   none            crashing_daily_response_*, crashing_hourly_response_*, first_daily_response_*, first_hourly_response_*, last_daily_response_*, last_hourly_response_*
+second's validator fails          1          1        first,invalid,last    none            first_config.json*, first_daily_response_*, first_hourly_response_*, invalid_config.json*, invalid_daily_response_*, invalid_hourly_response_*, last_config.json*, last_daily_response_*, last_hourly_response_*
+none has a config                 1          0        none                  none            none
+invalid flag                      0          0        none                  none            none
 
 == unit tests in pkg/test: exit code 0
 0 passed, subtests included
